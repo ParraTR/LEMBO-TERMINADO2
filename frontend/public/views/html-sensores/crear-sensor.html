@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Sensor</title>
+    <link rel="stylesheet" href="../../css/css-listar-crear/crear.css" />
+    <script src="../components/js/components-buttons-actions.js"></script>
+  </head>
+  <body>
+    <div class="contenedor">
+      <aside class="navegacion">
+        <nav class="navegacion__menu">
+          <a href="listar-sensor.html" class="boton boton--volver"
+            >Volver al Inicio</a
+          >
+        </nav>
+      </aside>
+
+      <main class="formulario">
+        <h1 class="formulario__titulo">Crear Sensor</h1>
+
+        <form
+          action="http://localhost:5500/sensores"
+          method="POST"
+          class="formulario__formulario"
+          id="sensorForm"
+        >
+          <div class="formulario__grid">
+            <div class="form__group">
+              <label for="nombre" class="formulario__label"
+                >Nombre del Sensor</label
+              >
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="formulario__input"
+                placeholder="Ingrese el nombre del sensor"
+                required
+              />
+            </div>
+
+            <div class="form__group">
+              <label for="id_sensor" class="formulario__label"
+                >ID del Sensor</label
+              >
+              <input
+                type="text"
+                id="id_sensor"
+                name="id_sensor"
+                class="formulario__input"
+                placeholder="Ingrese el ID del sensor"
+                required
+              />
+            </div>
+
+            <div class="form__group">
+              <label for="estado_conexion" class="formulario__label"
+                >Estado de la Conexión</label
+              >
+              <select
+                id="estado_conexion"
+                name="estado_conexion"
+                class="formulario__input"
+                required
+              >
+                <option value="" disabled selected>Seleccione el estado</option>
+                <option value="conectado">Conectado</option>
+                <option value="desconectado">Desconectado</option>
+                <option value="mantenimiento">Mantenimiento</option>
+              </select>
+            </div>
+
+            <div class="form__group form__group--full">
+              <label for="descripcion" class="formulario__label"
+                >Descripción del Sensor</label
+              >
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                class="formulario__textarea"
+                placeholder="Ingrese la descripción del sensor"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form__group">
+              <label for="fecha_instalacion" class="formulario__label"
+                >Fecha de Instalación</label
+              >
+              <div class="formulario__fecha">
+                <span class="formulario__fecha-icono"></span>
+                <input
+                  type="date"
+                  id="fecha_instalacion"
+                  name="fecha_instalacion"
+                  class="formulario__input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label for="imagen" class="formulario__label"
+                >Imagen del Sensor</label
+              >
+              <div class="formulario__carga">
+                <input
+                  type="file"
+                  id="imagen"
+                  name="imagen"
+                  class="formulario__input"
+                  accept="image/*"
+                  required
+                />
+                <label for="imagen" class="formulario__carga-label"
+                  >Arrastra y suelta o haz clic para seleccionar</label
+                >
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label for="ubicacion" class="formulario__label"
+                >Ubicación del Sensor</label
+              >
+              <input
+                type="text"
+                id="ubicacion"
+                name="ubicacion"
+                class="formulario__input"
+                placeholder="Ingrese la ubicación del sensor"
+                required
+              />
+            </div>
+
+            <div class="form__group">
+              <label for="tipo" class="formulario__label">Tipo de Sensor</label>
+              <select id="tipo" name="tipo" class="formulario__select" required>
+                <option value="">Seleccione un tipo</option>
+                <option value="temperatura">Temperatura</option>
+                <option value="humedad">Humedad</option>
+                <option value="presion">Presión</option>
+                <option value="luz">Luz</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            id="action__buttons"
+            class="form__group form__group--full"
+          ></div>
+          <div id="formulario__mensaje"></div>
+        </form>
+      </main>
+    </div>
+
+    <script src="/frontend/public/js/js-crear/crear-sensor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Cultivo - Sistema de Gestión Agrícola</title>
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/actualizar-cultivos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <ul class="breadcrumbs__list">
+                    <li class="breadcrumbs__item">
+                        <a href="dashboard.html" class="breadcrumbs__link">Dashboard</a>
+                    </li>
+                    <li class="breadcrumbs__item">
+                        <a href="cultivos.html" class="breadcrumbs__link">Cultivos</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--active">
+                        Actualizar Cultivo
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualizar Cultivo</h1>
+                <p class="page-header__subtitle">Actualiza la información del cultivo seleccionado</p>
+            </header>
+
+            <!-- Cultivo Update Layout -->
+            <div class="cultivo-update">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Información del Cultivo</h2>
+                    </div>
+                    <div class="profile-card__content">
+                        <!-- Profile Image -->
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen del cultivo" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--sm button--outline" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span>Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--sm button--outline button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <!-- Profile Info -->
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="cultivo-name">Nombre del Cultivo</h3>
+                            <span class="profile-info__role" id="cultivo-type">Tipo</span>
+                            <p class="profile-info__id" id="cultivo-id">ID: CULT-001</p>
+                            <div class="profile-info__dates">
+                                <p class="profile-info__date" id="fecha-plantacion">Plantación: DD/MM/YYYY</p>
+                                <p class="profile-info__date" id="fecha-cosecha">Cosecha: DD/MM/YYYY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Form -->
+                <div class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Actualizar Información</h2>
+                    </div>
+                    <form id="cultivo-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="nombre" class="form__label">Nombre del cultivo*</label>
+                                <input type="text" id="nombre" name="nombre" class="form__input" placeholder="Ej. Tomate Cherry" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="tipo" class="form__label">Tipo de cultivo*</label>
+                                <select id="tipo" name="tipo" class="form__select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="frutas">Frutas</option>
+                                    <option value="verduras">Verduras</option>
+                                    <option value="cereales">Cereales</option>
+                                    <option value="legumbres">Legumbres</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="fecha_plantacion" class="form__label">Fecha de plantación*</label>
+                                <input type="date" id="fecha_plantacion" name="fecha_plantacion" class="form__input" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="fecha_cosecha" class="form__label">Fecha de cosecha*</label>
+                                <input type="date" id="fecha_cosecha" name="fecha_cosecha" class="form__input" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="descripcion" class="form__label">Descripción*</label>
+                                <textarea id="descripcion" name="descripcion" class="form__textarea" rows="3" placeholder="Describe brevemente el cultivo" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="clima_ideal" class="form__label">Clima ideal</label>
+                                <textarea id="clima_ideal" name="clima_ideal" class="form__textarea" rows="3" placeholder="Describe el clima ideal para este cultivo"></textarea>
+                            </div>
+                            <div class="form__group">
+                                <label for="tipo_suelo" class="form__label">Tipo de suelo</label>
+                                <textarea id="tipo_suelo" name="tipo_suelo" class="form__textarea" rows="3" placeholder="Describe el tipo de suelo adecuado para este cultivo"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications" id="notifications-container"></div>
+
+    <script src="../../js/js-actualizar/actualizar-cultivo.js"></script>
+</body>
+</html>

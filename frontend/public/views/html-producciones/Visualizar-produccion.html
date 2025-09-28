@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Producción | Sistema</title>
+    <link rel="stylesheet" href="../../css/css-visualizacion/visualizar-produccion.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar__header">
+                <img src="../../img/Vector.png" alt="Logo" class="sidebar__logo">
+                <h2 class="sidebar__title">Sistema</h2>
+            </div>
+            
+            <div class="sidebar__menu">
+                <a href="/frontend/public/views/main.html" class="sidebar__menu-item">
+                    <i class="sidebar__menu-icon fas fa-home"></i>
+                    <span class="sidebar__menu-text">Inicio</span>
+                </a>
+            
+                <a href="/frontend/public/views/html-producciones/listar-producciones.html" class="sidebar__menu-item sidebar__menu-item--active">
+                    <i class="sidebar__menu-icon fas fa-industry"></i>
+                    <span class="sidebar__menu-text">Producciones</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="header">
+                <div class="header__left">
+                    <button id="sidebar-toggle" class="header__toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header__title-container">
+                        <h1 class="header__title">Detalles de Producción</h1>
+                        <p class="header__subtitle">Información completa de la producción seleccionada</p>
+                    </div>
+                </div>
+                
+                <div class="header__actions">
+                    <div class="header__buttons">
+                        <a href="/frontend/public/views/html-producciones/listar-producciones.html" class="button button--outline">
+                            <i class="button__icon fas fa-arrow-left"></i>
+                            <span class="button__text">Volver</span>
+                        </a>
+                        <a id="btn-editar" href="#" class="button button--primary">
+                            <i class="button__icon fas fa-pen"></i>
+                            <span class="button__text">Editar Producción</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="content">
+                <!-- Loader -->
+                <div id="loader" class="loader">
+                    <div class="loader__spinner"></div>
+                    <p class="loader__text">Cargando datos de la producción...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error-message" class="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-circle error-message__icon"></i>
+                    <div class="error-message__content">
+                        <h3 class="error-message__title">Error al cargar los datos</h3>
+                        <p class="error-message__text">No se pudo cargar la información de la producción. Por favor, intente nuevamente.</p>
+                    </div>
+                    <button id="btn-reintentar" class="button button--primary">
+                        <i class="button__icon fas fa-sync"></i>
+                        <span class="button__text">Reintentar</span>
+                    </button>
+                </div>
+
+                <!-- Production Details -->
+                <div id="production-details" class="production-details" style="display: none;">
+                    <div class="card card--header">
+                        <div class="production-header">
+                            <div class="production-header__icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="production-header__info">
+                                <h2 id="production-name" class="production-header__title"></h2>
+                                <div class="production-header__meta">
+                                    <span id="production-id" class="production-header__id">ID: PROD-001</span>
+                                    <span id="production-cultivo" class="badge badge--success">Cultivo</span>
+                                    <span id="production-ciclo" class="badge badge--info">Ciclo</span>
+                                </div>
+                            </div>
+                            <div class="production-header__status">
+                                <div class="status-indicator">
+                                    <div class="progress">
+                                        <div id="progress-bar" class="progress__bar" style="width: 65%"></div>
+                                    </div>
+                                    <span id="progress-text" class="progress__text">65% Completado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <!-- General Information -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title">
+                                    <i class="card__icon fas fa-info-circle"></i>
+                                    Información General
+                                </h3>
+                            </div>
+                            <div class="card__content">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                      <span class="info-item__label">Nombre:</span>
+                                      <span id="nombre" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">Responsable General:</span>
+                                      <span id="responsable" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">ID Responsable:</span>
+                                      <span id="id-responsable" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">Fecha de Inicio:</span>
+                                      <span id="fecha-inicio" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">Fecha de Fin:</span>
+                                      <span id="fecha-fin" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">Meta:</span>
+                                      <span id="meta" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">Inversión:</span>
+                                      <span id="inversion" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">ID Ciclo:</span>
+                                      <span id="id-ciclo" class="info-item__value"></span>
+                                    </div>
+                                    <div class="info-item">
+                                      <span class="info-item__label">ID Cultivo:</span>
+                                      <span id="id-cultivo" class="info-item__value"></span>
+                                    </div>
+                                  </div>
+                                  
+                                  <div class="info-grid">
+                                    <div class="info-item">
+                                      <span class="info-item__label">Sensores Asociados:</span>
+                                      <ul id="sensores" class="info-item__value">
+                                      </ul>
+                                    </div>
+                                  
+                                    <div class="info-item">
+                                      <span class="info-item__label">Insumos Asociados:</span>
+                                      <ul id="insumos" class="info-item__value">
+                                      </ul>
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+
+                        <!-- Financial Information -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title">
+                                    <i class="card__icon fas fa-dollar-sign"></i>
+                                    Información Financiera
+                                </h3>
+                            </div>
+                            <div class="card__content">
+                                <div class="financial-summary">
+                                    <div class="financial-item financial-item--large">
+                                        <span class="financial-item__label">Inversión Total</span>
+                                        <span id="inversion" class="financial-item__value financial-item__value--expense">$2,500.00</span>
+                                    </div>
+                                    <div class="financial-item financial-item--large">
+                                        <span class="financial-item__label">Meta Financiera</span>
+                                        <span id="meta" class="financial-item__value financial-item__value--income">$5,000.00</span>
+                                    </div>
+                                    <div class="financial-item financial-item--large">
+                                        <span class="financial-item__label">Ganancia Proyectada</span>
+                                        <span id="ganancia" class="financial-item__value financial-item__value--profit">$2,500.00</span>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="financial-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title">
+                                    <i class="card__icon fas fa-calendar-alt"></i>
+                                    Línea de Tiempo
+                                </h3>
+                            </div>
+                            <div class="card__content">
+                                <div class="timeline">
+                                    <div class="timeline__item">
+                                        <div class="timeline__point timeline__point--start"></div>
+                                        <div class="timeline__content">
+                                            <h4 class="timeline__title">Inicio de Producción</h4>
+                                            <p id="timeline-inicio" class="timeline__date">15/03/2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline__line"></div>
+                                    <div class="timeline__item">
+                                        <div class="timeline__point timeline__point--current"></div>
+                                        <div class="timeline__content">
+                                            <h4 class="timeline__title">Fecha Actual</h4>
+                                            <p id="timeline-actual" class="timeline__date">Hoy</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline__line"></div>
+                                    <div class="timeline__item">
+                                        <div class="timeline__point timeline__point--end"></div>
+                                        <div class="timeline__content">
+                                            <h4 class="timeline__title">Fin de Producción</h4>
+                                            <p id="timeline-fin" class="timeline__date">30/07/2023</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="timeline-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Chart -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title">
+                                    <i class="card__icon fas fa-chart-line"></i>
+                                    Progreso de Producción
+                                </h3>
+                            </div>
+                            <div class="card__content">
+                                <div class="chart-container">
+                                    <canvas id="progress-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-listar/visualizar-producciones.js"></script>
+</body>
+</html>

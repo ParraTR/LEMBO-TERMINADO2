@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Usuario</title>
+  <link rel="stylesheet" href="../../css/css-listar-crear/crear.css">
+  <script src="/frontend/public/views/components/js/components-buttons-actions.js"></script>
+</head>
+<body>
+  <main class="formulario">
+    <div class="nav-buttons">
+      <a href="/frontend/public/views/main.html" class="nav-button">Volver al Inicio</a>
+    </div>
+    <h1 class="formulario__titulo">Registrar Usuario</h1>
+    <form id="formularioUsuario" class="formulario__form">
+      <select name="rol" required class="formulario__input">
+        <option value="">Seleccione un rol</option>
+        <option value="Administrador">Administrador</option>
+        <option value="personal de apoyo">Personal de Apoyo</option>
+        <option value="visitante">Visitante</option>
+      </select>
+
+      <select name="tipo_documento" required class="formulario__input">
+        <option value="">Tipo de Documento</option>
+        <option value="cedula de ciudadanía">Cédula de ciudadanía</option>
+        <option value="tarjeta de identidad">Tarjeta de identidad</option>
+        <option value="cedula de extranjería">Cédula de extranjería</option>
+        <option value="PEP">PEP</option>
+        <option value="permiso por protección temporal">Permiso PPT</option>
+      </select>
+
+      <input type="text" name="numero_documento" placeholder="Número de Documento" required class="formulario__input">
+      <input type="text" name="nombre" placeholder="Nombre completo" required class="formulario__input">
+      <input type="text" name="email" placeholder="Correo electrónico" required class="formulario__input">
+      <input type="text" name="confirmacion_correo" placeholder="Confirmar correo" required class="formulario__input">
+      <input type="text" name="contraseña" placeholder="Contraseña" required class="formulario__input">
+      <input type="text" name="numero_telefonico" placeholder="Número telefónico" required class="formulario__input">
+
+      <select name="estado" required class="formulario__input">
+        <option value="">Estado</option>
+        <option value="habilitado">Habilitado</option>
+        <option value="deshabilitado">Deshabilitado</option>
+      </select>
+
+      <div id="action__buttons" class="formulario__grupo formulario__grupo--full"></div>
+      <p id="mensajeExito" class="formulario__mensaje"></p>
+    </form>
+  </main>
+  <script src="../../js/js-crear/crear-usuario.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+:root {
+    /* colores */
+    --green-primary-50: #EDF7E8;
+    --green-primary-100: #DBEFB9;
+    --green-primary-200: #C9E8B9;
+    --green-primary-300: #B7E0A2;
+    --green-primary-400: #A5D88B;
+    --green-primary-500: #93D074;
+    --green-primary-600: #81C85D;
+    --green-primary-700: #6FC046;
+    --green-primary-800: #5DD12E;
+    --green-primary-900: #4BBD17;
+    --green-primary-950: #39A900;
+
+    --gris-100: #313131;
+    --gris-80: #626262;
+    --gris-60: #949494;
+    --gris-40: #C5C5C5;
+    --gris-20: #F6F6F6;
+
+    --white: #fff;
+    --black: #000;
+    --gray-std: #D9D9D9;
+
+    --h1: 3.2rem;
+    --h2: 2.4rem;
+    --h3: 2rem;
+    --h4: 1.6rem;
+    --h5: 1.4rem;
+    --h6: 1.2rem;
+
+    /* font */
+    --main-font: "Work Sans", "Calibri";
+}
+
+html {
+    font-size: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--main-font);
+}
+
+body {
+    background-color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.boton {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--white);
+    background-color: var(--green-primary-600);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.boton--volver {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+}
+
+.boton--guardar {
+    float: right;
+}
+
+.ciclo-cultivo {
+    max-width: 50rem;
+    margin: 4rem auto 0;
+    background-color: var(--gris-20);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.ciclo-cultivo__titulo {
+    text-align: center;
+    color: var(--gris-100);
+    margin-bottom: 1.5rem;
+    font-size: var(--h2);
+}
+
+.cultivo {
+    max-width: 50rem;
+    margin: 4rem auto 0;
+    background-color: var(--gris-20);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.cultivo__titulo {
+    text-align: center;
+    color: var(--gris-100);
+    margin-bottom: 1.5rem;
+    font-size: var(--h2);
+}
+
+.sensor {
+    max-width: 50rem;
+    margin: 4rem auto 0;
+    background-color: var(--gris-20);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.sensor__titulo {
+    text-align: center;
+    color: var(--gris-100);
+    margin-bottom: 1.5rem;
+    font-size: var(--h2);
+}
+
+
+
+.insumo {
+    max-width: 50rem;
+    margin: 4rem auto 0;
+    background-color: var(--gris-20);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.insumo__titulo {
+    text-align: center;
+    color: var(--gris-100);
+    margin-bottom: 1.5rem;
+    font-size: var(--h2);
+}
+
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.formulario--grid {
+    display: grid;
+}
+
+@media (min-width: 48rem) {
+    .formulario--grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.formulario__grupo {
+    margin-bottom: 1rem;
+}
+
+.formulario__grupo--full {
+    grid-column: 1 / -1;
+}
+
+.formulario__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gris-80);
+    font-weight: bold;
+}
+
+.formulario__input,
+.formulario__input-file {
+    width: 100%;
+    padding: 0.5rem;
+    border: 0.0625rem solid var(--gris-40);
+    border-radius: 0.25rem;
+    background-color: var(--green-primary-100);
+}
+
+.formulario__carga-imagen {
+    border: 0.125rem var(--green-primary-600);
+    padding: 1.25rem;
+    text-align: center;
+    border-radius: 0.25rem;
+    background-color: var(--green-primary-100);
+    height: 6.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estado {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.estado__punto {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.estado__punto--rojo {
+    background-color: var(--gris-100);
+}
+
+.estado__punto--verde {
+    background-color: var(--green-primary-600);
+}
+
+@media (max-width: 30rem) {
+    .boton--volver {
+        top: 0.5rem;
+        left: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+    }
+
+    .ciclo-cultivo {
+        margin-top: 3rem;
+        margin-left: 0.625rem;
+        margin-right: 0.625rem;
+        padding: 0.9375rem;
+    }
+
+    body {
+        padding: 0.625rem;
+    }
+}

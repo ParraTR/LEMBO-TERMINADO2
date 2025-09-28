@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Producción Agrícola</title>
+    <link rel="stylesheet" href="../../css/producciones/produccion.css">
+    
+</head>
+<body>
+    <div class="app">
+
+        
+        <aside class="crear__sidebar">
+            <nav class="crear__nav">
+                <a href="/frontend/public/views/main.html" class="crear__link">
+                    <button class="crear__button">Volver al Inicio</button>
+                </a>
+            </nav>
+        </aside>
+        
+
+        <main class="main">
+            <div class="container">
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">Registro de Producción</h2>
+                    </div>
+                    <div class="card__body">
+                        <form id="produccionForm" class="form">
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label" for="responsable">Responsable *</label>
+                                    <div class="form__select-container">
+                                        <select id="responsable" class="form__select" required>
+                                            <option value="">Seleccionar responsable</option>
+                                        </select>
+                                        <button type="button" class="form__add-btn" id="addResponsableBtn">+
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label" for="nombreProduccion">Nombre de producción *</label>
+                                    <input type="text" id="nombreProduccion" class="form__input" required>
+                                    <small class="form__helper">Entre 3 y 100 caracteres, debe contener al menos una letra</small>
+                                    <div class="form__error" id="nombreProduccionError"></div>
+                                </div>
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label" for="cultivo">Cultivo *</label>
+                                    <div class="form__select-container">
+                                        <select id="cultivo" class="form__select" required>
+                                            <option value="">Seleccionar cultivo</option>
+                                        </select>
+                                        <button type="button" class="form__add-btn" id="addCultivoBtn">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label" for="cicloCultivo">Ciclo de cultivo *</label>
+                                    <div class="form__select-container">
+                                        <select id="cicloCultivo" class="form__select" required>
+                                            <option value="">Seleccionar ciclo de cultivo</option>
+                                        </select>
+                                        <button type="button" class="form__add-btn" id="addCicloBtn">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label">Sensores (máx. 3) *</label>
+                                    <div class="form__select-container">
+                                        <select id="sensorSelect" class="form__select">
+                                            <option value="">Seleccionar sensor</option>
+                                        </select>
+                                        <button type="button" class="form__add-btn" id="addSensorBtn">+</button>
+                                    </div>
+                                    <div class="form__tags" id="sensoresSeleccionados"></div>
+                                    <div class="form__error" id="sensoresError"></div>
+                                </div>
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label class="form__label">Insumos *</label>
+                                    <div class="form__select-container">
+                                        <select id="insumoSelect" class="form__select">
+                                            <option value="">Seleccionar insumo</option>
+                                        </select>
+                                        <button type="button" class="form__add-btn" id="addInsumoBtn">+</button>
+                                    </div>
+                                    <div class="form__tags" id="insumosSeleccionados"></div>
+                                    <div class="form__error" id="insumosError"></div>
+                                </div>
+                            </div>
+
+                            <div class="form__row form__row--columns">
+                                <div class="form__group">
+                                    <label class="form__label">Inversión</label>
+                                    <input type="text" id="inversion" class="form__input" readonly>
+                                    <small class="form__helper">Calculado automáticamente según insumos</small>
+                                </div>
+                                <div class="form__group">
+                                    <label class="form__label">Meta (Estimación de ganancias)</label>
+                                    <input type="text" id="meta" class="form__input" readonly>
+                                    <small class="form__helper">Calculado automáticamente</small>
+                                </div>
+                            </div>
+
+                            <div class="form__row form__row--columns">
+                                <div class="form__group">
+                                    <label class="form__label" for="fechaInicio">Fecha de inicio *</label>
+                                    <input type="date" id="fechaInicio" class="form__input" required>
+                                </div>
+                                <div class="form__group">
+                                    <label class="form__label" for="fechaFin">Fecha de fin *</label>
+                                    <input type="date" id="fechaFin" class="form__input" required>
+                                    <div class="form__error" id="fechaFinError"></div>
+                                </div>
+                            </div>
+
+                            <div class="form__actions">
+                                <button type="button" id="guardarBorradorBtn" class="button button--secondary">Guardar borrador</button>
+                                <button type="submit" id="crearBtn" class="button button--primary" disabled>Crear</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para agregar nuevo responsable -->
+    <div class="modal" id="responsableModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Agregar Nuevo Responsable</h3>
+                <button class="modal__close" id="closeResponsableModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="responsableForm" class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="tipoDocumento">Tipo de Documento *</label>
+                        <select id="tipoDocumento" class="form__select" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="cedula de ciudadanía">Cédula de Ciudadanía</option>
+                            <option value="tarjeta de identidad">Tarjeta de Identidad</option>
+                            <option value="cedula de extranjería">Cédula de Extranjería</option>
+                            <option value="PEP">PEP</option>
+                            <option value="permiso por protección temporal">Permiso por Protección Temporal</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="numeroDocumento">Número de Documento *</label>
+                        <input type="text" id="numeroDocumento" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="nombreResponsable">Nombre *</label>
+                        <input type="text" id="nombreResponsable" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="emailResponsable">Email *</label>
+                        <input type="email" id="emailResponsable" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="telefonoResponsable">Teléfono *</label>
+                        <input type="tel" id="telefonoResponsable" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="rolResponsable">Rol *</label>
+                        <select id="rolResponsable" class="form__select" required>
+                            <option value="">Seleccionar rol</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="personal de apoyo">Personal de Apoyo</option>
+                            <option value="visitante">Visitante</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="passwordResponsable">Contraseña *</label>
+                        <input type="password" id="passwordResponsable" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="estadoResponsable">Estado *</label>
+                        <select id="estadoResponsable" class="form__select" required>
+                            <option value="habilitado">Habilitado</option>
+                            <option value="deshabilitado">Deshabilitado</option>
+                        </select>
+                    </div>
+                    <div class="form__actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar nuevo cultivo -->
+    <div class="modal" id="cultivoModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Agregar Nuevo Cultivo</h3>
+                <button class="modal__close" id="closeCultivoModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="cultivoForm" class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="nombreCultivo">Nombre *</label>
+                        <input type="text" id="nombreCultivo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="descripcionCultivo">Descripción *</label>
+                        <textarea id="descripcionCultivo" class="form__textarea" required></textarea>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaPlantacionCultivo">Fecha de Plantación *</label>
+                        <input type="date" id="fechaPlantacionCultivo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaCosechaCultivo">Fecha de Cosecha *</label>
+                        <input type="date" id="fechaCosechaCultivo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="tipoCultivo">Tipo *</label>
+                        <select id="tipoCultivo" class="form__select" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="frutas">Frutas</option>
+                            <option value="verduras">Verduras</option>
+                            <option value="cereales">Cereales</option>
+                            <option value="legumbres">Legumbres</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="climaIdealCultivo">Clima Ideal</label>
+                        <input type="text" id="climaIdealCultivo" class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="tipoSueloCultivo">Tipo de Suelo</label>
+                        <input type="text" id="tipoSueloCultivo" class="form__input">
+                    </div>
+                    <div class="form__actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar nuevo ciclo de cultivo -->
+    <div class="modal" id="cicloModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Agregar Nuevo Ciclo de Cultivo</h3>
+                <button class="modal__close" id="closeCicloModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="cicloForm" class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="nombreCiclo">Nombre *</label>
+                        <input type="text" id="nombreCiclo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="descripcionCiclo">Descripción *</label>
+                        <textarea id="descripcionCiclo" class="form__textarea" required></textarea>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="novedadesCiclo">Novedades</label>
+                        <textarea id="novedadesCiclo" class="form__textarea"></textarea>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaPlantacionCiclo">Fecha de Plantación *</label>
+                        <input type="date" id="fechaPlantacionCiclo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaCosechaCiclo">Fecha de Cosecha *</label>
+                        <input type="date" id="fechaCosechaCiclo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="estadoCiclo">Estado *</label>
+                        <select id="estadoCiclo" class="form__select" required>
+                            <option value="Habilitado">Habilitado</option>
+                            <option value="Deshabilitado">Deshabilitado</option>
+                        </select>
+                    </div>
+                    <div class="form__actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar nuevo sensor -->
+    <div class="modal" id="sensorModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Agregar Nuevo Sensor</h3>
+                <button class="modal__close" id="closeSensorModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="sensorForm" class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="nombreSensor">Nombre *</label>
+                        <input type="text" id="nombreSensor" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="descripcionSensor">Descripción</label>
+                        <textarea id="descripcionSensor" class="form__textarea"></textarea>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="estadoConexionSensor">Estado de Conexión</label>
+                        <select type="text" id="estadoConexionSensor" class="form__select">
+                            <option value="habilitado">Habilitado</option>
+                            <option value="deshabilitado">Deshabilitado</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaInstalacionSensor">Fecha de Instalación</label>
+                        <input type="date" id="fechaInstalacionSensor" class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="imagenSensor">Imagen</label>
+                        <input type="text" id="imagenSensor" class="form__input" placeholder="Nombre del archivo de imagen">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="ubicacionSensor">Ubicación</label>
+                        <input type="text" id="ubicacionSensor" class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="tipoSensor">Tipo *</label>
+                        <select id="tipoSensor" class="form__select" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="temperatura">Temperatura</option>
+                            <option value="humedad">Humedad</option>
+                            <option value="presion">Presión</option>
+                            <option value="luz">Luz</option>
+                        </select>
+                    </div>
+                    <div class="form__actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar nuevo insumo -->
+    <div class="modal" id="insumoModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Agregar Nuevo Insumo</h3>
+                <button class="modal__close" id="closeInsumoModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="insumoForm" class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="nombreInsumo">Nombre *</label>
+                        <input type="text" id="nombreInsumo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="descripcionInsumo">Descripción *</label>
+                        <textarea id="descripcionInsumo" class="form__textarea" required></textarea>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="tipoInsumo">Tipo *</label>
+                        <select id="tipoInsumo" class="form__select" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="fertilizante">Fertilizante</option>
+                            <option value="pesticida">Pesticida</option>
+                            <option value="semilla">Semilla</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="fechaAdquisicionInsumo">Fecha de Adquisición *</label>
+                        <input type="date" id="fechaAdquisicionInsumo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="precioInsumo">Precio *</label>
+                        <input type="number" id="precioInsumo" class="form__input" step="0.01" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="stockInicialInsumo">Stock Inicial *</label>
+                        <input type="number" id="stockInicialInsumo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="proveedorInsumo">Proveedor *</label>
+                        <input type="text" id="proveedorInsumo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="contactoProveedorInsumo">Contacto Proveedor *</label>
+                        <input type="text" id="contactoProveedorInsumo" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="observacionesInsumo">Observaciones</label>
+                        <textarea id="observacionesInsumo" class="form__textarea"></textarea>
+                    </div>
+                    <div class="form__actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/js-produccion/produccion.js"></script>
+</body>
+</html>

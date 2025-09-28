@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización de Sensor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/actualizar-sensores.css">
+</head>
+<body class="body">
+    <main class="main">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <ul class="breadcrumbs__list">
+                    <li class="breadcrumbs__item">
+                        <a href="index.html" class="breadcrumbs__link">Inicio</a>
+                    </li>
+                    <li class="breadcrumbs__item">
+                        <a href="sensores.html" class="breadcrumbs__link">Sensores</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--active">
+                        <span class="breadcrumbs__text">Actualizar Sensor</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Título de la página -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualización de Sensor</h1>
+                <p class="page-header__subtitle">Modifica la información del sensor según sea necesario</p>
+            </header>
+
+            <!-- Contenido principal -->
+            <div class="sensor-update">
+                <!-- Sección de perfil del sensor -->
+                <section class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Perfil del Sensor</h2>
+                    </div>
+                    
+                    <div class="profile-card__content">
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen del sensor" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--outline button--sm" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span class="button__text">Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--outline button--sm button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span class="button__text">Eliminar</span>
+                                </button>
+                            </div>
+                            <input type="file" id="image-upload" accept="image/*" hidden>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="sensor-name">Cargando...</h3>
+                            <span class="profile-info__role" id="sensor-type">Cargando...</span>
+                            <p class="profile-info__id" id="sensor-id">ID: Cargando...</p>
+                            <p class="profile-info__status" id="sensor-status">
+                                <span class="status-indicator" id="status-indicator"></span>
+                                <span id="status-text">Cargando...</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulario de actualización -->
+                <section class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Información del Sensor</h2>
+                    </div>
+                    
+                    <form id="sensor-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="nombre" class="form__label">Nombre del sensor</label>
+                                <input type="text" id="nombre" name="nombre" class="form__input" placeholder="Ingrese nombre del sensor" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="id_sensor" class="form__label">ID del sensor</label>
+                                <input type="text" id="id_sensor" name="id_sensor" class="form__input" placeholder="Ingrese ID del sensor" disabled>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="tipo" class="form__label">Tipo de sensor</label>
+                                <select id="tipo" name="tipo" class="form__select" required>
+                                    <option value="">Seleccione tipo de sensor</option>
+                                    <option value="temperatura">Temperatura</option>
+                                    <option value="humedad">Humedad</option>
+                                    <option value="presion">Presión</option>
+                                    <option value="luz">Luz</option>
+                                </select>
+                            </div>
+                            <div class="form__group">
+                                <label for="ubicacion" class="form__label">Ubicación</label>
+                                <input type="text" id="ubicacion" name="ubicacion" class="form__input" placeholder="Ingrese ubicación del sensor" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="fecha_instalacion" class="form__label">Fecha de instalación</label>
+                                <input type="date" id="fecha_instalacion" name="fecha_instalacion" class="form__input" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="estado_conexion" class="form__label">Estado de conexión</label>
+                                <select id="estado_conexion" name="estado_conexion" class="form__select" required>
+                                    <option value="">Seleccione estado</option>
+                                    <option value="conectado">Conectado</option>
+                                    <option value="desconectado">Desconectado</option>
+                                    <option value="mantenimiento">Mantenimiento</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="descripcion" class="form__label">Descripción</label>
+                                <textarea id="descripcion" name="descripcion" class="form__textarea" rows="4" placeholder="Ingrese una descripción detallada del sensor" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-actualizar/actualizar-sensor.js"></script>
+</body>
+</html>

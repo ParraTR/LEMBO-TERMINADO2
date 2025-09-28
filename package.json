@@ -1,0 +1,27 @@
+{
+  "name": "sgal",
+  "version": "1.0.0",
+  "description": "Proyecto lembo",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kwiding/SGAL.git"
+  },
+  "author": "Camilo Parra, Erick Trejos y Brayan Velasquez",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Kwiding/SGAL/issues"
+  },
+  "homepage": "https://github.com/Kwiding/SGAL#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0",
+    "nodemailer": "^6.10.1"
+  }
+}

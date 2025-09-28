@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Ciclo de Cultivo - Sistema de Gestión Agrícola</title>
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/actualizar_ciclo-cultivo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <ul class="breadcrumbs__list">
+                    <li class="breadcrumbs__item">
+                        <a href="dashboard.html" class="breadcrumbs__link">Dashboard</a>
+                    </li>
+                    <li class="breadcrumbs__item">
+                        <a href="listar-ciclos-cultivo.html" class="breadcrumbs__link">Ciclos de Cultivo</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--active">
+                        Actualizar Ciclo
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualizar Ciclo de Cultivo</h1>
+                <p class="page-header__subtitle">Actualiza la información del ciclo de cultivo seleccionado</p>
+            </header>
+
+            <!-- Ciclo Update Layout -->
+            <div class="ciclo-update">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Información del Ciclo</h2>
+                    </div>
+                    <div class="profile-card__content">
+                        <!-- Profile Image -->
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen del ciclo" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--sm button--outline" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span>Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--sm button--outline button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <!-- Profile Info -->
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="ciclo-name">Nombre del Ciclo</h3>
+                            <span class="profile-info__status" id="ciclo-status">Estado</span>
+                            <p class="profile-info__id" id="ciclo-id">ID: CICLO-001</p>
+                            <div class="profile-info__dates">
+                                <p class="profile-info__date" id="fecha-plantacion">Plantación: DD/MM/YYYY</p>
+                                <p class="profile-info__date" id="fecha-cosecha">Cosecha: DD/MM/YYYY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Form -->
+                <div class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Actualizar Información</h2>
+                    </div>
+                    <form id="ciclo-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="id_ciclo" class="form__label">ID del ciclo*</label>
+                                <input type="text" id="id_ciclo" name="id_ciclo" class="form__input" placeholder="Ej. CICLO-001" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="nombre_ciclo" class="form__label">Nombre del ciclo*</label>
+                                <input type="text" id="nombre_ciclo" name="nombre_ciclo" class="form__input" placeholder="Ej. Ciclo de Tomates Primavera 2023" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="fecha_plantacion" class="form__label">Fecha de plantación*</label>
+                                <input type="date" id="fecha_plantacion" name="fecha_plantacion" class="form__input" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="fecha_cosecha" class="form__label">Fecha de cosecha*</label>
+                                <input type="date" id="fecha_cosecha" name="fecha_cosecha" class="form__input" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="estado" class="form__label">Estado*</label>
+                                <select id="estado" name="estado" class="form__select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="Habilitado">Habilitado</option>
+                                    <option value="Deshabilitado">Deshabilitado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="descripcion" class="form__label">Descripción*</label>
+                                <textarea id="descripcion" name="descripcion" class="form__textarea" rows="3" placeholder="Describe brevemente el ciclo de cultivo" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="novedades" class="form__label">Novedades</label>
+                                <textarea id="novedades" name="novedades" class="form__textarea" rows="3" placeholder="Registra novedades o eventos importantes durante el ciclo"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications" id="notifications-container"></div>
+
+    <script src="../../js/js-actualizar/actualizar-ciclo-cultivo.js"></script>
+</body>
+</html>

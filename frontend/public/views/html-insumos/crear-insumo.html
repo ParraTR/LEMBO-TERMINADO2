@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Insumo</title>
+    <link rel="stylesheet" href="../../css/css-listar-crear/crear.css">
+    <script src="../components/js/components-buttons-actions.js" defer></script>
+</head>
+<body>
+
+    <div class="crear">
+        <aside class="crear__sidebar">
+            <nav class="crear__nav">
+                <a href="/frontend/public/views/main.html" class="crear__link">
+                    <button class="crear__button">Volver al Inicio</button>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="crear__main">
+            <h1 class="formulario__titulo">Crear Insumo</h1>
+            <form class="formulario" id="formulario-insumo">
+                
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="nombre">Nombre del Insumo</label>
+                    <input class="formulario__input" type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="descripcion">Descripción del Insumo</label>
+                    <textarea class="formulario__textarea" id="descripcion" name="descripcion" required></textarea>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="tipo">Tipo de Insumo</label>
+                    <select class="formulario__select" id="tipo" name="tipo" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="fertilizante">Fertilizante</option>
+                        <option value="pesticida">Pesticida</option>
+                        <option value="semilla">Semilla</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="fecha">Fecha de Adquisición</label>
+                    <input class="formulario__input" type="date" id="fecha" name="fecha" required>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="precio">Precio</label>
+                    <input class="formulario__input" type="number" id="precio" name="precio" required>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="stock">Stock Inicial</label>
+                    <input class="formulario__input" type="number" id="stock" name="stock" required>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="proveedor">Nombre del Proveedor</label>
+                    <input class="formulario__input" type="text" id="proveedor" name="proveedor" required>
+                </div>
+
+                <div class="formulario__grupo">
+                    <label class="formulario__label" for="contacto">Contacto del Proveedor</label>
+                    <input class="formulario__input" type="text" id="contacto" name="contacto" required>
+                </div>
+
+                <div class="formulario__grupo formulario__grupo--full">
+                    <label class="formulario__label" for="observaciones">Observaciones</label>
+                    <textarea class="formulario__textarea" id="observaciones" name="observaciones" required></textarea>
+                </div>
+
+                <div id="action__buttons" class="formulario__grupo formulario__grupo--full"></div>
+            </form>
+        </main>
+    </div>
+
+    <script src="/frontend/public/js/js-crear/crear-insumo.js" defer></script>
+</body>
+</html>

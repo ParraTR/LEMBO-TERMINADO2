@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cultivo</title>
+    <link rel="stylesheet" href="/frontend/public/css/css-listar-crear/crear.css">
+    <script src="../components/js/components-buttons-actions.js"></script>
+</head>
+
+<body>
+    <div class="crear__cultivo">
+        <aside class="crear__cultivo__sidebar">
+            <nav class="crear__cultivo__nav">
+                <a href="/frontend/public/views/html-cultivos/listar-cultivos.html">
+                    <button class="crear-cultivo__button">Volver al Inicio</button>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="crear__cultivo__main">
+            <h1 class="formulario__titulo">Crear Cultivo</h1>
+
+            <form class="formulario-grid" action="http://localhost:5500/cultivos" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre del Cultivo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción del Cultivo</label>
+                    <textarea id="descripcion" name="descripcion" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha de Plantación</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_cosecha">Fecha de Cosecha</label>
+                    <input type="date" id="fecha_cosecha" name="fecha_cosecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de Cultivo</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="frutas">Frutas</option>
+                        <option value="verduras">Verduras</option>
+                        <option value="cereales">Cereales</option>
+                        <option value="legumbres">Legumbres</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clima">Clima Ideal</label>
+                    <textarea id="clima" name="clima"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="suelo">Tipo de Suelo</label>
+                    <textarea id="suelo" name="suelo"></textarea>
+                </div>
+
+                <div id="action__buttons" class="formulario__grupo formulario__grupo--full"></div>
+            </form>
+        </main>
+    </div>
+
+    <script src="/frontend/public/js/js-crear/crear-cultivo.js"></script>
+</body>
+
+</html>

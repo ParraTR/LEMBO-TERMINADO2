@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Usuario - Sistema de Gestión Agrícola</title>
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/actualizarusuario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualizar Usuario</h1>
+                <p class="page-header__subtitle">Actualiza la información del usuario seleccionado</p>
+            </header>
+
+            <!-- Usuario Update Layout -->
+            <div class="usuario-update">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Información del Usuario</h2>
+                    </div>
+                    <div class="profile-card__content">
+                        <!-- Profile Image -->
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen del usuario" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--sm button--outline" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span>Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--sm button--outline button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <!-- Profile Info -->
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="usuario-name">Nombre del Usuario</h3>
+                            <span class="profile-info__role" id="usuario-rol">Rol</span>
+                            <p class="profile-info__id" id="usuario-id">ID: 001</p>
+                            <div class="profile-info__details">
+                                <p class="profile-info__detail" id="usuario-documento">
+                                    <i class="fas fa-id-card profile-info__icon"></i>
+                                    <span>Documento: CC 12345678</span>
+                                </p>
+                                <p class="profile-info__detail" id="usuario-email">
+                                    <i class="fas fa-envelope profile-info__icon"></i>
+                                    <span>Email: usuario@ejemplo.com</span>
+                                </p>
+                                <p class="profile-info__detail" id="usuario-telefono">
+                                    <i class="fas fa-phone profile-info__icon"></i>
+                                    <span>Teléfono: +57 300 123 4567</span>
+                                </p>
+                                <p class="profile-info__detail" id="usuario-estado">
+                                    <i class="fas fa-circle profile-info__icon"></i>
+                                    <span>Estado: Habilitado</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Form -->
+                <div class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Actualizar Información</h2>
+                    </div>
+                    <form id="usuario-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="nombre" class="form__label">Nombre completo*</label>
+                                <input type="text" id="nombre" name="nombre" class="form__input" placeholder="Ej. Juan Pérez" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="rol" class="form__label">Rol*</label>
+                                <select id="rol" name="rol" class="form__select" required>
+                                    <option value="">Seleccionar rol</option>
+                                    <option value="Administrador">Administrador</option>
+                                    <option value="personal de apoyo">Personal de apoyo</option>
+                                    <option value="visitante">Visitante</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="tipo_documento" class="form__label">Tipo de documento*</label>
+                                <select id="tipo_documento" name="tipo_documento" class="form__select" required>
+                                    <option value="">Seleccionar tipo</option>
+                                    <option value="cedula de ciudadanía">Cédula de ciudadanía</option>
+                                    <option value="tarjeta de identidad">Tarjeta de identidad</option>
+                                    <option value="cedula de extranjería">Cédula de extranjería</option>
+                                    <option value="PEP">PEP</option>
+                                    <option value="permiso por protección temporal">Permiso por protección temporal</option>
+                                </select>
+                            </div>
+                            <div class="form__group">
+                                <label for="numero_documento" class="form__label">Número de documento*</label>
+                                <input type="text" id="numero_documento" name="numero_documento" class="form__input" placeholder="Ej. 12345678" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="email" class="form__label">Correo electrónico*</label>
+                                <input type="email" id="email" name="email" class="form__input" placeholder="Ej. usuario@ejemplo.com" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="confirmacion_correo" class="form__label">Confirmación de correo*</label>
+                                <input type="email" id="confirmacion_correo" name="confirmacion_correo" class="form__input" placeholder="Confirmar correo electrónico" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="numero_telefonico" class="form__label">Número telefónico</label>
+                                <input type="tel" id="numero_telefonico" name="numero_telefonico" class="form__input" placeholder="Ej. +57 300 123 4567">
+                            </div>
+                            <div class="form__group">
+                                <label for="estado" class="form__label">Estado*</label>
+                                <select id="estado" name="estado" class="form__select" required>
+                                    <option value="">Seleccionar estado</option>
+                                    <option value="habilitado">Habilitado</option>
+                                    <option value="deshabilitado">Deshabilitado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="contraseña" class="form__label">Contraseña</label>
+                                <div class="password-input">
+                                    <input type="password" id="contraseña" name="contraseña" class="form__input" placeholder="Dejar en blanco para mantener la actual">
+                                    <button type="button" class="password-toggle" id="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <p class="form__help-text">Dejar en blanco para mantener la contraseña actual</p>
+                            </div>
+                            <div class="form__group">
+                                <label for="confirmar_contraseña" class="form__label">Confirmar contraseña</label>
+                                <div class="password-input">
+                                    <input type="password" id="confirmar_contraseña" name="confirmar_contraseña" class="form__input" placeholder="Confirmar nueva contraseña">
+                                    <button type="button" class="password-toggle" id="confirm-password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications" id="notifications-container"></div>
+
+    <script src="../../js/js-actualizar/actualizar-usuario.js"></script>
+</body>
+</html>
+

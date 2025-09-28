@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización de Insumo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/acualizar-insumos.css">
+</head>
+<body class="body">
+    <main class="main">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <ul class="breadcrumbs__list">
+                    <li class="breadcrumbs__item">
+                        <a href="index.html" class="breadcrumbs__link">Inicio</a>
+                    </li>
+                    <li class="breadcrumbs__item">
+                        <a href="insumos.html" class="breadcrumbs__link">Insumos</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--active">
+                        <span class="breadcrumbs__text">Actualizar Insumo</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Título de la página -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualización de Insumo</h1>
+                <p class="page-header__subtitle">Modifica la información del insumo según sea necesario</p>
+            </header>
+
+            <!-- Contenido principal -->
+            <div class="insumo-update">
+                <!-- Sección de perfil del insumo -->
+                <section class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Perfil del Insumo</h2>
+                    </div>
+                    
+                    <div class="profile-card__content">
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen del insumo" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--outline button--sm" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span class="button__text">Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--outline button--sm button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span class="button__text">Eliminar</span>
+                                </button>
+                            </div>
+                            <input type="file" id="image-upload" accept="image/*" hidden>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="insumo-name">Cargando...</h3>
+                            <span class="profile-info__role" id="insumo-type">Cargando...</span>
+                            <p class="profile-info__id" id="insumo-id">ID: Cargando...</p>
+                            <p class="profile-info__stock">
+                                <span class="stock-indicator" id="stock-indicator"></span>
+                                <span id="stock-text">Stock: Cargando...</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulario de actualización -->
+                <section class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Información del Insumo</h2>
+                    </div>
+                    
+                    <form id="insumo-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="nombre" class="form__label">Nombre del insumo</label>
+                                <input type="text" id="nombre" name="nombre" class="form__input" placeholder="Ingrese nombre del insumo" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="tipo" class="form__label">Tipo de insumo</label>
+                                <select id="tipo" name="tipo" class="form__select" required>
+                                    <option value="">Seleccione tipo de insumo</option>
+                                    <option value="fertilizante">Fertilizante</option>
+                                    <option value="pesticida">Pesticida</option>
+                                    <option value="semilla">Semilla</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="fecha_adquisicion" class="form__label">Fecha de adquisición</label>
+                                <input type="date" id="fecha_adquisicion" name="fecha_adquisicion" class="form__input" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="precio" class="form__label">Precio</label>
+                                <input type="number" id="precio" name="precio" class="form__input" placeholder="Ingrese precio del insumo" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="stock_inicial" class="form__label">Stock inicial</label>
+                                <input type="number" id="stock_inicial" name="stock_inicial" class="form__input" placeholder="Ingrese stock inicial" min="0" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="proveedor" class="form__label">Proveedor</label>
+                                <input type="text" id="proveedor" name="proveedor" class="form__input" placeholder="Ingrese nombre del proveedor" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="contacto_proveedor" class="form__label">Contacto del proveedor</label>
+                                <input type="text" id="contacto_proveedor" name="contacto_proveedor" class="form__input" placeholder="Ingrese contacto del proveedor" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="stock_actual" class="form__label">Stock actual</label>
+                                <input type="number" id="stock_actual" name="stock_actual" class="form__input" placeholder="Ingrese stock actual" min="0">
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="descripcion" class="form__label">Descripción</label>
+                                <textarea id="descripcion" name="descripcion" class="form__textarea" rows="4" placeholder="Ingrese una descripción detallada del insumo" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group form__group--full">
+                                <label for="observaciones" class="form__label">Observaciones</label>
+                                <textarea id="observaciones" name="observaciones" class="form__textarea" rows="3" placeholder="Ingrese observaciones adicionales sobre el insumo"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-actualizar/actualizar-insumo.js"></script>
+</body>
+</html>

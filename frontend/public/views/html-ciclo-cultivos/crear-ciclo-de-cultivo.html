@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crear Ciclo de Cultivo</title>
+  <link rel="stylesheet" href="/frontend/public/css/css-listar-crear/crear.css"/>
+  <script src="../components/js/components-buttons-actions.js"></script>
+</head>
+<body>
+  <div class="crear-ciclo">
+    <aside class="crear-ciclo__sidebar">
+      <nav class="crear-ciclo__nav">
+        <a href="/frontend/public/views/html-ciclo-cultivos/listar-ciclo-cultivos.html">
+          <button class="crear-ciclo__button">Volver al Inicio</button>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="crear-ciclo__main">
+      <h1 class="formulario__titulo">Crear Ciclo De Cultivo</h1>
+
+      <form class="formulario-grid crear-ciclo__form"  method="POST">
+        
+        <div class="form-group">
+          <label for="nombre__ciclo">Nombre Ciclo del Cultivo</label>
+          <input type="text" id="nombre__ciclo" name="nombre_ciclo" required />
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción del Ciclo</label>
+          <textarea id="descripcion" name="descripcion" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="novedades">Novedades</label>
+          <textarea id="novedades" name="novedades" placeholder="Ingrese las novedades..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha__plantacion">Fecha de Plantación</label>
+          <input type="date" id="fecha__plantacion" name="fecha_plantacion" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fecha__cosecha">Fecha de Cosecha</label>
+          <input type="date" id="fecha__cosecha" name="fecha_cosecha" required />
+        </div>
+
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required>
+            <option value="">Seleccione una opción</option>
+            <option value="Habilitado">Habilitado</option>
+            <option value="Deshabilitado">Deshabilitado</option>
+          </select>
+        </div>
+
+        <div id="action__buttons" class="formulario__grupo formulario__grupo--full"></div>
+        <div id="mensaje-estado" class="mensaje-estado"></div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../../js/js-crear/crear-ciclo-de-cultivo.js"></script>
+</body>
+</html>

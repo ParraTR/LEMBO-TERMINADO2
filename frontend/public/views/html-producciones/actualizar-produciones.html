@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Producción - Sistema de Gestión Agrícola</title>
+    <link rel="stylesheet" href="../../css/css-actualizar-deshb-habi/actualizar-producciones.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <ul class="breadcrumbs__list">
+                    <li class="breadcrumbs__item">
+                        <a href="dashboard.html" class="breadcrumbs__link">Dashboard</a>
+                    </li>
+                    <li class="breadcrumbs__item">
+                        <a href="listar-producciones.html" class="breadcrumbs__link">Producciones</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--active">
+                        Actualizar Producción
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1 class="page-header__title">Actualizar Producción</h1>
+                <p class="page-header__subtitle">Actualiza la información de la producción seleccionada</p>
+            </header>
+
+            <!-- Produccion Update Layout -->
+            <div class="produccion-update">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-card__header">
+                        <h2 class="profile-card__title">Información de la Producción</h2>
+                    </div>
+                    <div class="profile-card__content">
+                        <!-- Profile Image -->
+                        <div class="profile-image">
+                            <div class="profile-image__container" id="profile-image-container">
+                                <img src="placeholder.svg" alt="Imagen de la producción" class="profile-image__img" id="profile-image">
+                                <div class="profile-image__overlay">
+                                    <i class="fas fa-camera profile-image__icon"></i>
+                                </div>
+                            </div>
+                            <div class="profile-image__actions">
+                                <button type="button" class="button button--sm button--outline" id="btn-upload-image">
+                                    <i class="fas fa-upload button__icon"></i>
+                                    <span>Subir imagen</span>
+                                </button>
+                                <button type="button" class="button button--sm button--outline button--danger" id="btn-remove-image">
+                                    <i class="fas fa-trash-alt button__icon"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <!-- Profile Info -->
+                        <div class="profile-info">
+                            <h3 class="profile-info__name" id="produccion-name">Nombre de la Producción</h3>
+                            <div class="profile-info__tags">
+                                <span class="profile-info__tag" id="produccion-cultivo">Cultivo</span>
+                                <span class="profile-info__tag profile-info__tag--ciclo" id="produccion-ciclo">Ciclo</span>
+                            </div>
+                            <p class="profile-info__id" id="produccion-id">ID: PROD-001</p>
+                            <div class="profile-info__dates">
+                                <p class="profile-info__date" id="fecha-inicio">Inicio: DD/MM/YYYY</p>
+                                <p class="profile-info__date" id="fecha-fin">Fin: DD/MM/YYYY</p>
+                            </div>
+                            <div class="profile-info__financials">
+                                <div class="financial-item">
+                                    <span class="financial-item__label">Inversión:</span>
+                                    <span class="financial-item__value financial-item__value--inversion" id="inversion-display">$0.00</span>
+                                </div>
+                                <div class="financial-item">
+                                    <span class="financial-item__label">Meta:</span>
+                                    <span class="financial-item__value financial-item__value--meta" id="meta-display">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Form -->
+                <div class="update-form">
+                    <div class="update-form__header">
+                        <h2 class="update-form__title">Actualizar Información</h2>
+                    </div>
+                    <form id="produccion-form" class="form">
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="id_produccion" class="form__label">ID de la producción*</label>
+                                <input type="text" id="id_produccion" name="id_produccion" class="form__input" placeholder="Ej. PROD-001" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="nombre" class="form__label">Nombre de la producción*</label>
+                                <input type="text" id="nombre" name="nombre" class="form__input" placeholder="Ej. Producción de Tomates Orgánicos" required>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="cultivo_id" class="form__label">Cultivo*</label>
+                                <select id="cultivo_id" name="cultivo_id" class="form__select" required>
+                                    <option value="">Seleccionar cultivo</option>
+                                    <!-- Las opciones se cargarán dinámicamente -->
+                                </select>
+                            </div>
+                            <div class="form__group">
+                                <label for="id_ciclo" class="form__label">Ciclo de cultivo*</label>
+                                <select id="id_ciclo" name="id_ciclo" class="form__select" required>
+                                    <option value="">Seleccionar ciclo</option>
+                                    <!-- Las opciones se cargarán dinámicamente -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="fecha_inicio" class="form__label">Fecha de inicio*</label>
+                                <input type="date" id="fecha_inicio" name="fecha_inicio" class="form__input" disabled>
+                            </div>
+                            <div class="form__group">
+                                <label for="fecha_fin" class="form__label">Fecha de fin</label>
+                                <input type="date" id="fecha_fin" name="fecha_fin" class="form__input">
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="responsable_general" class="form__label">Responsable general*</label>
+                                <input type="text" id="responsable_general" name="responsable_general" class="form__input" placeholder="Ej. Juan Pérez" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="id_responsable" class="form__label">ID del responsable*</label>
+                                <select id="id_responsable" name="id_responsable" class="form__select" required>
+                                    <option value="">Seleccionar responsable</option>
+                                    <!-- Las opciones se cargarán dinámicamente -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="meta" class="form__label">Meta (USD)*</label>
+                                <input type="number" id="meta" name="meta" class="form__input" placeholder="Ej. 5000.00" step="0.01" min="0" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="inversion" class="form__label">Inversión (USD)*</label>
+                                <input type="number" id="inversion" name="inversion" class="form__input" placeholder="Ej. 2500.00" step="0.01" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="button" class="button button--outline" id="btn-cancel">
+                                <i class="fas fa-times button__icon"></i>
+                                <span class="button__text">Cancelar</span>
+                            </button>
+                            <button type="submit" class="button button--primary" id="btn-save">
+                                <i class="fas fa-save button__icon"></i>
+                                <span class="button__text">Guardar cambios</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications" id="notifications-container"></div>
+
+    <script src="../../js/js-actualizar/actualizar-producciones.js"></script>
+</body>
+</html>

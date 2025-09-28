@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios | Sistema</title>
+    <link rel="stylesheet" href="/frontend/public/css/css-listar-crear/listar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar__header">
+                <img src="/frontend/public/img/Vector.png" alt="Logo" class="sidebar__logo">
+                <h2 class="sidebar__title">Sistema</h2>
+            </div>
+            
+            <div class="sidebar__menu">
+                <a href="/frontend/public/views/main.html" class="sidebar__menu-item">
+                    <i class="sidebar__menu-icon fas fa-home"></i>
+                    <span class="sidebar__menu-text">Inicio</span>
+                </a>
+                <a href="#" class="sidebar__menu-item sidebar__menu-item--active">
+                    <i class="sidebar__menu-icon fas fa-users"></i>
+                    <span class="sidebar__menu-text">Usuarios</span>
+                </a>
+            </div>
+            
+
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="header">
+                <div class="header__left">
+                    <button id="sidebar-toggle" class="header__toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header__title-container">
+                        <h1 class="header__title">Listar usuarios</h1>
+                        <p class="header__subtitle">Administra los usuarios del sistema</p>
+                    </div>
+                </div>
+                
+                <div class="header__actions">
+                    <div class="search">
+                        <i class="search__icon fas fa-search"></i>
+                        <input type="text" id="buscar-input" placeholder="Buscar usuario..." class="search__input">
+                        <button class="search__clear" id="clear-search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="header__buttons">
+                        <a href="../html-usuarios/crear-usuario.html" class="button button--primary">
+                            <i class="button__icon fas fa-plus"></i>
+                            <span class="button__text">Nuevo Usuario</span>
+                        </a>
+                        
+                        <button id="btn-exportar" class="button button--outline">
+                            <i class="button__icon fas fa-download"></i>
+                            <span class="button__text">Exportar</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="content">
+                <div class="toolbar">
+                    <div class="filter">
+                        <span class="filter__label">Filtrar por:</span>
+                        <div class="filter__buttons">
+                            <button id="filtro-id" class="filter__button" data-filter="id">
+                                <span class="filter__button-text">ID</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-nombre" class="filter__button" data-filter="nombre">
+                                <span class="filter__button-text">Nombre</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-rol" class="filter__button" data-filter="rol">
+                                <span class="filter__button-text">Rol</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="selection">
+                        <button id="btn-seleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-check-square"></i>
+                            <span class="button__text">Seleccionar todos</span>
+                        </button>
+                        <button id="btn-deseleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-square"></i>
+                            <span class="button__text">Deseleccionar</span>
+                        </button>
+                        <span class="selection__count">
+                            <span id="contador-seleccionados">0</span> seleccionados
+                        </span>
+                    </div>
+                </div>
+                
+                <div id="cards-container" class="user-grid">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="pagination">
+                    <button class="pagination__button pagination__button--prev" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="pagination__info">Página 1 de 1</span>
+                    <button class="pagination__button pagination__button--next" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Template para las tarjetas de usuario -->
+    <template id="card-template">
+        <div class="user-card">
+            <div class="user-card__checkbox">
+                <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input select-checkbox">
+                    <span class="checkbox__mark"></span>
+                </label>
+            </div>
+            
+            <div class="user-card__avatar">
+                <img src="../../img/vecteezy_user-icon-on-transparent-background_19879198.png" alt="Avatar" class="user-card__image">
+            </div>
+            
+            <div class="user-card__details">
+                <h3 class="user-card__name"></h3>
+                <div class="user-card__meta">
+                    <span class="user-card__role"></span>
+                    <span class="user-card__status"></span>
+                </div>
+                <div class="user-card__info">
+                    <p class="user-card__id"></p>
+                    <p class="user-card__email"></p>
+                    <p class="user-card__documento"></p>
+                    <p class="user-card__telefono"></p>
+                    <p class="user-card__estado"></p>
+                </div>
+            </div>
+            
+            <div class="user-card__actions">
+                <button class="button-icon btn-edit" title="Editar usuario">
+                    <i class="fas fa-pen"></i>
+                </button>
+                <button class="button-icon btn-view" title="Ver detalles">
+
+                </button>
+                <div class="dropdown">
+                    <button class="button-icon dropdown__toggle btn-more" title="Más opciones">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown__menu">
+                        <a href="#" class="dropdown__item">Ver detalles</a>
+                        <a href="#" class="dropdown__item">Editar</a>
+                        <a href="#" class="dropdown__item dropdown__item--danger">Deshabilitar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-listar/listar-usuarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGAL - MAIN</title>
+    <link rel="stylesheet" href="/frontend/public/css/css-main-inisesion-usuarios/stryle-main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <!-- Logo will be inserted here -->
+                    <img src="/frontend/public/img/Vector.png" alt="" width="40" height="40">
+                    <h1 class="logo-text">SGAL</h1>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <svg width="40" height="40" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 7C9.65685 7 11 5.65685 11 4C11 2.34315 9.65685 1 8 1C6.34315 1 5 2.34315 5 4C5 5.65685 6.34315 7 8 7Z" fill="#39A900"/>
+                        <path d="M14 12C14 10.3431 12.6569 9 11 9H5C3.34315 9 2 10.3431 2 12V15H14V12Z" fill="#39A900"/>
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <h3 class="user-name">SUADMIN</h3>
+                    <div class="user-actions">
+                        <a href="/frontend/public/views/html-usuarios/crear-usuario.html" class="user-action-link">Mi Cuenta</a>
+                        <a href="/frontend/public/views/html-usuarios/listar-usuarios.html" class="user-action-link">Usuarios</a>
+                        <a href="/frontend/public/views/html-inicio-sesion/inicio-sesion.html" class="user-action-link">Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Bienvenido al Sistema de Gestión Agrícola</h1>
+                <p class="subtitle">Administra tus cultivos y recursos de manera eficiente</p>
+            </header>
+
+            <!-- Navigation Section -->
+            <section class="navigation-section">
+                <h2 class="nav-title">¿Qué quieres hacer hoy?</h2>
+                
+                <div class="nav-grid">
+                    <!-- Sensores -->
+                    <a href="/frontend/public/views/html-sensores/listar-sensor.html" class="nav-card">
+                        <div class="nav-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 2H8c-1.103 0-2 .897-2 2v16c0 1.103.897 2 2 2h8c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zM8 20V4h8l.001 16H8zM3 7h2V5H3v.5H2v1h1zm18-2h-2v2h2v-.5h1v-1h-1zM3 11h2V9H3v.5H2v1h1zm18-2h-2v2h2v-.5h1v-1h-1zM3 15h2v-2H3v.5H2v1h1zm18-2h-2v2h2v-.5h1v-1h-1zM3 19h2v-2H3v.5H2v1h1zm18-2h-2v2h2v-.5h1v-1h-1z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Sensores</h3>
+                    </a>
+                    
+                    <!-- Insumos -->
+                    <a href="/frontend/public/views/html-insumos/listar-insumos.html" class="nav-card">
+                        <div class="nav-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0001 2.75C10.7575 2.75 9.75012 3.75736 9.75012 5V5.25988C10.3072 5.24999 10.9184 5.24999 11.5893 5.25H12.411C13.0818 5.24999 13.693 5.24999 14.2501 5.25988V5C14.2501 3.75736 13.2428 2.75 12.0001 2.75ZM15.7501 5.32793V5C15.7501 2.92893 14.0712 1.25 12.0001 1.25C9.92905 1.25 8.25012 2.92893 8.25012 5V5.32793C8.10739 5.34021 7.96947 5.35444 7.83619 5.3709C6.82622 5.49569 5.9936 5.75783 5.2863 6.34483C4.57901 6.93183 4.16792 7.70188 3.85914 8.67156C3.55991 9.61128 3.33339 10.8194 3.04866 12.3381L3.02798 12.4484C2.62618 14.5912 2.30954 16.2799 2.25143 17.6112C2.19187 18.9758 2.39488 20.106 3.16465 21.0335C3.93443 21.961 5.00785 22.3689 6.36004 22.5618C7.67927 22.75 9.3974 22.75 11.5776 22.75H12.4227C14.6028 22.75 16.321 22.75 17.6402 22.5618C18.9924 22.3689 20.0658 21.961 20.8356 21.0335C21.6054 20.106 21.8084 18.9758 21.7488 17.6112C21.6907 16.2799 21.3741 14.5912 20.9723 12.4484L20.9516 12.3381C20.6668 10.8194 20.4403 9.61129 20.1411 8.67156C19.8323 7.70188 19.4212 6.93183 18.7139 6.34483C18.0066 5.75783 17.174 5.49569 16.164 5.3709C16.0308 5.35444 15.8928 5.34021 15.7501 5.32793ZM8.02012 6.85959C7.16458 6.96529 6.64786 7.16413 6.24426 7.49909C5.84065 7.83406 5.54999 8.30528 5.28843 9.12669C5.02057 9.96788 4.80982 11.0846 4.5137 12.6639C4.09798 14.8811 3.8029 16.4647 3.75 17.6766C3.69801 18.8679 3.88907 19.5576 4.31892 20.0756C4.74876 20.5935 5.39151 20.9084 6.57193 21.0768C7.77284 21.2482 9.38371 21.25 11.6395 21.25H12.3607C14.6165 21.25 16.2274 21.2482 17.4283 21.0768C18.6087 20.9084 19.2515 20.5935 19.6813 20.0756C20.1112 19.5576 20.3022 18.8679 20.2502 17.6766C20.1973 16.4647 19.9023 14.8811 19.4865 12.6639C19.1904 11.0846 18.9797 9.96788 18.7118 9.12669C18.4502 8.30528 18.1596 7.83406 17.756 7.49909C17.3524 7.16413 16.8357 6.96529 15.9801 6.85959C15.104 6.75133 13.9675 6.75 12.3607 6.75H11.6395C10.0327 6.75 8.89627 6.75133 8.02012 6.85959ZM9.12342 10.2602C9.53199 10.3283 9.80801 10.7147 9.73991 11.1233L8.73991 17.1233C8.67182 17.5319 8.2854 17.8079 7.87682 17.7398C7.46824 17.6717 7.19222 17.2853 7.26032 16.8767L8.26032 10.8767C8.32842 10.4681 8.71484 10.1921 9.12342 10.2602ZM14.8768 10.2602C15.2854 10.1921 15.6718 10.4681 15.7399 10.8767L16.7399 16.8767C16.808 17.2853 16.532 17.6717 16.1234 17.7398C15.7148 17.8079 15.3284 17.5319 15.2603 17.1233L14.2603 11.1233C14.1922 10.7147 14.4682 10.3283 14.8768 10.2602Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Insumos</h3>
+                    </a>
+                    
+                    <!-- Siembras -->
+                    <a href="/frontend/public/views/html-cultivos/listar-cultivos.html" class="nav-card">
+                        <div class="nav-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.9 11.77C10.7943 11.7701 10.6898 11.7479 10.5933 11.7049C10.4968 11.6618 10.4105 11.5988 10.34 11.52C10.2704 11.4397 10.2185 11.3457 10.1875 11.2441C10.1564 11.1425 10.1471 11.0355 10.16 10.93C10.16 10.84 11.39 1.79001 19.38 1.79001C19.5625 1.79112 19.7384 1.85877 19.8746 1.98027C20.0109 2.10177 20.0981 2.26879 20.12 2.45001C20.3565 4.80481 19.6559 7.15798 18.17 9.00001C16.57 10.85 14.12 11.77 10.9 11.77ZM18.66 3.32001C13.85 3.74001 12.27 8.32001 11.81 10.24C12.7769 10.2358 13.7333 10.0401 14.6241 9.66424C15.5149 9.28836 16.3224 8.73972 17 8.05001C18.0966 6.72 18.6849 5.04362 18.66 3.32001Z" fill="currentColor"/>
+                                <path d="M10.9 11.76H10.81C8.4 11.46 3.81 9.59001 3.81 4.70001C3.81082 4.51636 3.87812 4.33921 3.99945 4.20133C4.12078 4.06346 4.28793 3.97418 4.47 3.95002C6.29444 3.76532 8.11851 4.30392 9.55 5.45001C10.2852 6.16484 10.8543 7.03244 11.2172 7.99148C11.5801 8.95052 11.7278 9.97758 11.65 11C11.6501 11.1057 11.6279 11.2102 11.5849 11.3067C11.5418 11.4032 11.4788 11.4896 11.4 11.56C11.2624 11.6839 11.0851 11.7548 10.9 11.76ZM5.38 5.42002C5.77 8.54002 8.63 9.69002 10.11 10.08C10.0678 8.75333 9.51211 7.49486 8.56 6.57002C7.66004 5.83899 6.53936 5.43372 5.38 5.42002Z" fill="currentColor"/>
+                                <path d="M10.9 15.9C10.7011 15.9 10.5103 15.821 10.3697 15.6803C10.229 15.5397 10.15 15.3489 10.15 15.15V11C10.15 10.8011 10.229 10.6103 10.3697 10.4697C10.5103 10.329 10.7011 10.25 10.9 10.25C11.0989 10.25 11.2897 10.329 11.4303 10.4697C11.571 10.6103 11.65 10.8011 11.65 11V15.13C11.6541 15.2305 11.6376 15.3308 11.6016 15.4248C11.5657 15.5187 11.5109 15.6043 11.4407 15.6764C11.3705 15.7485 11.2864 15.8055 11.1934 15.8439C11.1004 15.8824 11.0006 15.9014 10.9 15.9Z" fill="currentColor"/>
+                                <path d="M13.5 22.21H8.7C7.71495 22.1943 6.77542 21.7926 6.08348 21.0913C5.39155 20.39 5.00249 19.4452 5 18.46V15.15C5 14.9511 5.07902 14.7603 5.21967 14.6197C5.36032 14.479 5.55109 14.4 5.75 14.4H16.5C16.6989 14.4 16.8897 14.479 17.0303 14.6197C17.171 14.7603 17.25 14.9511 17.25 15.15V18.46C17.2474 19.4537 16.8514 20.406 16.1487 21.1087C15.446 21.8114 14.4938 22.2074 13.5 22.21ZM6.5 15.9V18.46C6.49985 19.0482 6.73003 19.613 7.14123 20.0336C7.55244 20.4541 8.11197 20.6969 8.7 20.71H13.5C14.0967 20.71 14.669 20.4729 15.091 20.051C15.5129 19.629 15.75 19.0567 15.75 18.46V15.9H6.5Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Siembras</h3>
+                    </a>
+                    
+                    <!-- Ciclo Cultivos -->
+                    <a href="/frontend/public/views/html-ciclo-cultivos/listar-ciclo-cultivos.html" class="nav-card">
+                        <div class="nav-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.1,23.8L12.4,21l2.7-4.8l1.7,1l-1.7,3.1l3,1.8L17.1,23.8z M5.7,11L4,8L1.1,9.7L0.1,8l4.7-2.8L7.5,10L5.7,11z" fill="currentColor"/>
+                                <polygon points="22,6 16.5,6 16.5,4 20,4 20,0.5 22,0.5" fill="currentColor"/>
+                                <path d="M15.4,21.5l-0.4-2c4-0.9,6.9-4.5,6.9-8.6c0-0.6-0.1-1.3-0.2-1.9l2-0.4c0.2,0.8,0.3,1.6,0.3,2.3 C24,16.1,20.4,20.5,15.4,21.5z" fill="currentColor"/>
+                                <path d="M9.8,21.3C5.3,19.9,2.2,15.8,2.2,11c0-1.3,0.2-2.6,0.7-3.8l1.9,0.7c-0.4,1-0.6,2-0.6,3.1c0,3.9,2.5,7.2,6.1,8.4L9.8,21.3z" fill="currentColor"/>
+                                <path d="M19.6,5c-1.7-1.9-4.1-3-6.6-3c-2.1,0-4.1,0.8-5.7,2.1L6,2.6C7.9,0.9,10.4,0,13,0c3.1,0,6,1.3,8.1,3.6L19.6,5z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Ciclo Cultivos</h3>
+                    </a>
+                    
+                    <!-- Producciones -->
+                    <a href="/frontend/public/views/html-producciones/listar-producciones.html" class="nav-card">
+                        <div class="nav-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 13H5v-2h14v2z" fill="currentColor"/>
+                                <path d="M19 17H5v-2h14v2z" fill="currentColor"/>
+                                <path d="M19 21H5v-2h14v2z" fill="currentColor"/>
+                                <path d="M19 9H5v-2h14v2z" fill="currentColor"/>
+                                <path d="M19 5H5v-2h14v2z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Producciones</h3>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

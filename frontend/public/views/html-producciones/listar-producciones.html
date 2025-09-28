@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Producciones | Sistema</title>
+    <link rel="stylesheet" href="../../css/css-listar-crear/listar-producciones.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar__header">
+                <img src="../../img/Vector.png" alt="Logo" class="sidebar__logo">
+                <h2 class="sidebar__title">Sistema</h2>
+            </div>
+            
+            <div class="sidebar__menu">
+                <a href="/frontend/public/views/main.html" class="sidebar__menu-item">
+                    <i class="sidebar__menu-icon fas fa-home"></i>
+                    <span class="sidebar__menu-text">Inicio</span>
+                </a>
+            
+                <a href="#" class="sidebar__menu-item sidebar__menu-item--active">
+                    <i class="sidebar__menu-icon fas fa-industry"></i>
+                    <span class="sidebar__menu-text">Producciones</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="header">
+                <div class="header__left">
+                    <button id="sidebar-toggle" class="header__toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header__title-container">
+                        <h1 class="header__title">Producciones</h1>
+                        <p class="header__subtitle">Administra las producciones agrícolas del sistema</p>
+                    </div>
+                </div>
+                
+                <div class="header__actions">
+                    <div class="search">
+                        <i class="search__icon fas fa-search"></i>
+                        <input type="text" id="buscar-input" placeholder="Buscar producción..." class="search__input">
+                        <button class="search__clear" id="clear-search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="header__buttons">
+                        <a href="/frontend/public/views/html-producciones/produccion.html" class="button button--primary">
+                            <i class="button__icon fas fa-plus"></i>
+                            <span class="button__text">Nueva Producción</span>
+                        </a>
+                        <span class="button button--primary" id="generar-reporte">
+                            <i class="button__icon fas fa-plus"></i>
+                            <span class="button__text">Generar Reporte</span>
+                        </span>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="content">
+                <div class="toolbar">
+                    <div class="filter">
+                        <span class="filter__label">Filtrar por:</span>
+                        <div class="filter__buttons">
+                            <button id="filtro-id" class="filter__button" data-filter="id">
+                                <span class="filter__button-text">ID</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-nombre" class="filter__button" data-filter="nombre">
+                                <span class="filter__button-text">Nombre</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-cultivo" class="filter__button" data-filter="cultivo">
+                                <span class="filter__button-text">Cultivo</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-fecha" class="filter__button" data-filter="fecha">
+                                <span class="filter__button-text">Fecha Inicio</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-inversion" class="filter__button" data-filter="inversion">
+                                <span class="filter__button-text">Inversión</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="selection">
+                        <button id="btn-seleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-check-square"></i>
+                            <span class="button__text">Seleccionar todos</span>
+                        </button>
+                        <button id="btn-deseleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-square"></i>
+                            <span class="button__text">Deseleccionar</span>
+                        </button>
+                        <span class="selection__count">
+                            <span id="contador-seleccionados">0</span> seleccionados
+                        </span>
+                    </div>
+                </div>
+                
+                <div id="cards-container" class="produccion-grid">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="pagination">
+                    <button class="pagination__button pagination__button--prev" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="pagination__info">Página 1 de 1</span>
+                    <button class="pagination__button pagination__button--next" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Template para las tarjetas de producción -->
+    <template id="card-template">
+        <div class="produccion-card">
+            <div class="produccion-card__checkbox">
+                <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input select-checkbox">
+                    <span class="checkbox__mark"></span>
+                </label>
+            </div>
+            
+            <div class="produccion-card__icon">
+                <i class="produccion-card__icon-img fas fa-industry"></i>
+            </div>
+            
+            <div class="produccion-card__details">
+                <h3 class="produccion-card__name"></h3>
+                <div class="produccion-card__meta">
+                    <span class="produccion-card__cultivo"></span>
+                    <span class="produccion-card__ciclo"></span>
+                </div>
+                <div class="produccion-card__info">
+                    <p class="produccion-card__id"></p>
+                    <p class="produccion-card__dates"></p>
+                    <p class="produccion-card__responsable"></p>
+                    <div class="produccion-card__financials">
+                        <div class="financial-item">
+                            <span class="financial-item__label">Inversión:</span>
+                            <span class="financial-item__value financial-item__value--inversion"></span>
+                        </div>
+                        <div class="financial-item">
+                            <span class="financial-item__label">Meta:</span>
+                            <span class="financial-item__value financial-item__value--meta"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="produccion-card__progress">
+                    <div class="progress">
+                        <div class="progress__bar"></div>
+                    </div>
+                    <span class="progress__text"></span>
+                </div>
+            </div>
+            
+            <div class="produccion-card__actions">
+                <button class="button-icon btn-edit" title="Editar producción">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-listar/listar-producciones.js"></script>
+</body>
+</html>
+

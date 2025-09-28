@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Insumos | Sistema</title>
+    <link rel="stylesheet" href="../../css/css-listar-crear/listar-insumos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar__header">
+                <img src="../../img/Vector.png" alt="Logo" class="sidebar__logo">
+                <h2 class="sidebar__title">Sistema</h2>
+            </div>
+            
+            <div class="sidebar__menu">
+                <a href="/frontend/public/views/main.html" class="sidebar__menu-item">
+                    <i class="sidebar__menu-icon fas fa-home"></i>
+                    <span class="sidebar__menu-text">Inicio</span>
+                </a>
+                <a href="#" class="sidebar__menu-item sidebar__menu-item--active">
+                    <i class="sidebar__menu-icon fas fa-leaf"></i>
+                    <span class="sidebar__menu-text">Insumos</span>
+                </a>
+               
+            </div>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="header">
+                <div class="header__left">
+                    <button id="sidebar-toggle" class="header__toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header__title-container">
+                        <h1 class="header__title">Listar insumos</h1>
+                        <p class="header__subtitle">Administra los insumos agrícolas del sistema</p>
+                    </div>
+                </div>
+                
+                <div class="header__actions">
+                    <div class="search">
+                        <i class="search__icon fas fa-search"></i>
+                        <input type="text" id="buscar-input" placeholder="Buscar insumo..." class="search__input">
+                        <button class="search__clear" id="clear-search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="header__buttons">
+                        <a href="../html-insumos/crear-insumo.html" class="button button--primary">
+                            <i class="button__icon fas fa-plus"></i>
+                            <span class="button__text">Nuevo Insumo</span>
+                        </a>
+                        <span class="button button--primary" id="generar-reporte">
+                            <i class="button__icon fas fa-plus"></i>
+                            <span class="button__text">Generar Reporte</span>
+                        </span>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="content">
+                <div class="toolbar">
+                    <div class="filter">
+                        <span class="filter__label">Filtrar por:</span>
+                        <div class="filter__buttons">
+                            <button id="filtro-id" class="filter__button" data-filter="id">
+                                <span class="filter__button-text">ID</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-nombre" class="filter__button" data-filter="nombre">
+                                <span class="filter__button-text">Nombre</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-tipo" class="filter__button" data-filter="tipo">
+                                <span class="filter__button-text">Tipo</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-proveedor" class="filter__button" data-filter="proveedor">
+                                <span class="filter__button-text">Proveedor</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                            <button id="filtro-stock" class="filter__button" data-filter="stock">
+                                <span class="filter__button-text">Stock</span>
+                                <i class="filter__button-icon fas fa-sort"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="selection">
+                        <button id="btn-seleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-check-square"></i>
+                            <span class="button__text">Seleccionar todos</span>
+                        </button>
+                        <button id="btn-deseleccionar-todos" class="button button--text">
+                            <i class="button__icon fas fa-square"></i>
+                            <span class="button__text">Deseleccionar</span>
+                        </button>
+                        <span class="selection__count">
+                            <span id="contador-seleccionados">0</span> seleccionados
+                        </span>
+                    </div>
+                </div>
+                
+                <div id="cards-container" class="insumo-grid">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="pagination">
+                    <button class="pagination__button pagination__button--prev" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="pagination__info">Página 1 de 1</span>
+                    <button class="pagination__button pagination__button--next" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Template para las tarjetas de insumo -->
+    <template id="card-template">
+        <div class="insumo-card">
+            <div class="insumo-card__checkbox">
+                <label class="checkbox">
+                    <input type="checkbox" class="checkbox__input select-checkbox">
+                    <span class="checkbox__mark"></span>
+                </label>
+            </div>
+            
+            <div class="insumo-card__icon">
+                <i class="insumo-card__icon-img"></i>
+            </div>
+            
+            <div class="insumo-card__details">
+                <h3 class="insumo-card__name"></h3>
+                <div class="insumo-card__meta">
+                    <span class="insumo-card__type"></span>
+                    <span class="insumo-card__price"></span>
+                </div>
+                <div class="insumo-card__info">
+                    <p class="insumo-card__id"></p>
+                    <p class="insumo-card__provider"></p>
+                    <p class="insumo-card__stock"></p>
+                    <p class="insumo-card__date"></p>
+                </div>
+            </div>
+            
+            <div class="insumo-card__actions">
+                <button class="button-icon btn-edit" title="Editar insumo">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Notificaciones -->
+    <div id="notifications-container" class="notifications"></div>
+    
+    <script src="../../js/js-listar/listar-insumos.js"></script>
+
+</body>
+</html>
